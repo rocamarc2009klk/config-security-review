@@ -160,6 +160,8 @@ def check_sshd(text):
         (r"^\s*PasswordAuthentication\s+yes\b", "medium", "ssh-password-login",
          "Password login allows guessing attacks.",
          "Set up and test SSH keys first, then set PasswordAuthentication no."),
+        (r"^\s*X11Forwarding\s+yes\b", "low", "ssh-x11-forwarding",
+         "Graphical forwarding is on.", "Set X11Forwarding no unless you use it."),
     ]
     return match_rules(text, rules)
 

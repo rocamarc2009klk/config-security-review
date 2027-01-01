@@ -1,0 +1,12 @@
+{
+  "name": "rocamarc-security",
+  "owner": { "name": "rocamarc2009klk" },
+  "metadata": { "description": "Defensive cybersecurity skills for Claude." },
+  "plugins": [
+    {
+      "name": "cybersecurity-pack",
+      "source": "./",
+      "description": "Eleven defensive cybersecurity skills for reviewing projects, analysing logs and emails, handling incidents and studying."
+    }
+  ]
+}

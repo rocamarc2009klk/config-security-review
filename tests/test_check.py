@@ -71,6 +71,10 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.rules("sshd_config", "PermitRootLogin yes\n#PasswordAuthentication yes\n"),
                          {"ssh-root-login"})
 
+    def test_sshd_x11(self):
+        self.assertEqual(self.rules("sshd_config", "X11Forwarding yes\n"), {"ssh-x11-forwarding"})
+        self.assertEqual(self.rules("sshd_config", "X11Forwarding no\n"), set())
+
     def test_env_needs_gitignore(self):
         self.assertEqual(self.rules("app/.env", "A=1\n"), {"env-not-ignored"})
         self.assertEqual(self.rules(".gitignore", ".env\n"), set())

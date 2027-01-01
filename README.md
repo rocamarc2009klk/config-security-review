@@ -1,58 +1,67 @@
-# Config Security Review
+# Cybersecurity Pack for Claude
 
-A Claude skill that reviews your project's configuration files, explains security mistakes in plain language and suggests fixes.
+Eleven defensive cybersecurity skills for students, developers and small teams without a security specialist.
 
 [Leer en español](README.es.md)
 
-> Early-stage project. It catches common mistakes and does not replace a professional audit.
+> Early-stage project made with the help of Claude. It does not replace a professional audit.
 
-## What it checks
+## Skills
 
-| Files | Examples |
-| --- | --- |
-| Dockerfile | Running as root, secrets in the image, unpinned versions |
-| Docker Compose | Privileged containers, Docker socket access, public database ports |
-| GitHub Actions | Script injection, unsafe checkouts, excessive permissions |
-| nginx | Directory listing, obsolete TLS |
-| `sshd_config` | Root login, empty passwords, password login |
-| `.env` and text files | Missing `.gitignore` entry, AWS keys, GitHub tokens, private keys |
-
-The checker only reads files, makes no network requests and never prints the secrets it finds. When you use it through Claude, Claude also reads the files it reviews, so remove real secrets first.
+| Skill | What it does | Includes a script |
+| --- | --- | --- |
+| `config-security-review` | Finds risky settings in Docker, GitHub Actions, nginx, SSH and `.env` files | Yes |
+| `secure-code-review` | Reviews application code and shows corrected versions | No |
+| `dependency-review` | Decides which vulnerable packages to update first | No |
+| `http-headers-review` | Checks a website's security headers and cookies | Yes |
+| `linux-hardening` | Plans safe improvements for a Linux machine | No |
+| `threat-modeling` | Finds security risks in a design | No |
+| `log-triage` | Looks for signs of attack in SSH and web logs | Yes |
+| `phishing-analysis` | Examines a suspicious email without opening its links | Yes |
+| `incident-response` | Guides the first steps after an incident | No |
+| `secret-leak-response` | Helps when a key or password is published by mistake | No |
+| `security-study-coach` | Plans, quizzes and hints for learning security | No |
 
 ## Install in Claude Code
 
-Download this repository, open a terminal in its folder and run:
-
-```bash
-mkdir -p ~/.claude/skills
-cp -r skills/config-security-review ~/.claude/skills/
+```
+/plugin marketplace add rocamarc2009klk/config-security-review
+/plugin install cybersecurity-pack@rocamarc-security
 ```
 
-Then ask: *"Review the security of this project's configuration."*
+To install a single skill, download this repository and copy its folder from `skills/` to `~/.claude/skills/`.
 
-## Use without Claude
+Then ask in your own words, for example:
 
-You need Python 3.9 or later and no other packages.
+- *"Review the security of this project's configuration."*
+- *"Was my server attacked? Here is auth.log."*
+- *"Is this email phishing?"*
+- *"I'm stuck on a Bandit level. Give me a hint, not the answer."*
 
-```bash
-python3 skills/config-security-review/scripts/check.py path/to/project
-```
+## Use the scripts without Claude
 
-Add `--json` for JSON output, or `--fail-on high` to make a CI job fail on serious findings.
-
-Try it on the included example, which is insecure on purpose:
+They need Python 3.9 or later and no other packages. They only read the files you give them and make no network requests.
 
 ```bash
 python3 skills/config-security-review/scripts/check.py examples/insecure
+python3 skills/log-triage/scripts/log_summary.py auth.log
+python3 skills/phishing-analysis/scripts/inspect_eml.py message.eml
+python3 skills/http-headers-review/scripts/check_headers.py headers.txt
 ```
+
+The project in `examples/insecure` is insecure on purpose.
+
+## Privacy
+
+When you use a skill, Claude reads the files it works with. Remove passwords, keys and personal data that are not needed.
 
 ## Limitations
 
-It matches patterns line by line, so it can miss problems or report false positives. It does not scan dependencies, application code or Git history.
+The scripts look for known patterns, so they can miss problems or report false positives. Use these skills only on systems and files you own or are allowed to review.
 
 ## Contributing
 
-Bug reports and new checks are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
