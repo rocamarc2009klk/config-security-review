@@ -1,6 +1,6 @@
-# Paquete de ciberseguridad para Claude
+# Paquetes de ciberseguridad para Claude
 
-Once skills de defensa para estudiantes, desarrolladores y equipos pequeños sin especialista en seguridad.
+Seis paquetes con 61 skills de defensa para estudiantes, desarrolladores y equipos pequeños sin especialista en seguridad.
 
 [![Tests](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml/badge.svg)](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml)
 
@@ -28,7 +28,18 @@ Al revisar el ejemplo inseguro que incluye el proyecto, sale esto:
 
 ¿Algo falla o da un falso aviso? [Cuéntalo en una issue](https://github.com/rocamarc2009klk/config-security-review/issues/new/choose).
 
-## Skills
+## Paquetes
+
+| Paquete | Skills | Para qué sirve |
+| --- | --- | --- |
+| `cybersecurity-pack` | 11 | Empieza por aquí. Revisa proyectos, analiza registros y correos, y ayuda en incidentes. |
+| [`blue-team-pack`](packs/blue-team-pack/README.md) | 10 | Detectar, investigar y documentar incidentes. |
+| [`secure-development-pack`](packs/secure-development-pack/README.md) | 10 | Diseñar, revisar y probar la seguridad de aplicaciones. |
+| [`cloud-devops-pack`](packs/cloud-devops-pack/README.md) | 10 | Proteger la nube, los contenedores y las publicaciones. |
+| [`personal-privacy-pack`](packs/personal-privacy-pack/README.md) | 10 | Proteger cuentas, dispositivos, compras y datos personales. |
+| [`study-career-pack`](packs/study-career-pack/README.md) | 10 | Aprender ciberseguridad y preparar el primer empleo. |
+
+## Skills del paquete inicial
 
 | Skill | Qué hace | Incluye programa |
 | --- | --- | --- |
@@ -52,6 +63,8 @@ Las instrucciones están en inglés, pero Claude te responde en tu idioma.
 /plugin marketplace add rocamarc2009klk/config-security-review
 /plugin install cybersecurity-pack@rocamarc-security
 ```
+
+Para instalar otro paquete, cambia su nombre en la segunda línea, por ejemplo `blue-team-pack@rocamarc-security`. Instala solo los que necesites.
 
 Después pide lo que necesites:
 

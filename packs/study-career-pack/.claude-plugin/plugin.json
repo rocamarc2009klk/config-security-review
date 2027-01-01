@@ -1,0 +1,15 @@
+{
+  "name": "study-career-pack",
+  "version": "0.1.0",
+  "description": "Learn cybersecurity and prepare for a first job.",
+  "author": {
+    "name": "rocamarc2009klk"
+  },
+  "homepage": "https://github.com/rocamarc2009klk/config-security-review",
+  "repository": "https://github.com/rocamarc2009klk/config-security-review",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "cybersecurity"
+  ]
+}

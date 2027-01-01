@@ -1,6 +1,6 @@
-# Cybersecurity Pack for Claude
+# Cybersecurity Packs for Claude
 
-Eleven defensive cybersecurity skills for students, developers and small teams without a security specialist.
+Six packs with 61 defensive cybersecurity skills for students, developers and small teams without a security specialist.
 
 [![Tests](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml/badge.svg)](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml)
 
@@ -28,7 +28,18 @@ Checking the insecure example included in this project gives:
 
 Did something fail or give a false positive? [Tell us in an issue](https://github.com/rocamarc2009klk/config-security-review/issues/new/choose).
 
-## Skills
+## Packs
+
+| Pack | Skills | What it is for |
+| --- | --- | --- |
+| `cybersecurity-pack` | 11 | Start here. Review projects, analyse logs and emails, and handle incidents. |
+| [`blue-team-pack`](packs/blue-team-pack/README.md) | 10 | Detect, investigate and report security incidents. |
+| [`secure-development-pack`](packs/secure-development-pack/README.md) | 10 | Design, review and test application security. |
+| [`cloud-devops-pack`](packs/cloud-devops-pack/README.md) | 10 | Secure cloud accounts, containers, pipelines and releases. |
+| [`personal-privacy-pack`](packs/personal-privacy-pack/README.md) | 10 | Protect accounts, devices, purchases and personal data. |
+| [`study-career-pack`](packs/study-career-pack/README.md) | 10 | Learn cybersecurity and prepare for a first job. |
+
+## Skills in the starter pack
 
 | Skill | What it does | Includes a script |
 | --- | --- | --- |
@@ -51,7 +62,9 @@ Did something fail or give a false positive? [Tell us in an issue](https://githu
 /plugin install cybersecurity-pack@rocamarc-security
 ```
 
-To install a single skill, download this repository and copy its folder from `skills/` to `~/.claude/skills/`.
+To install another pack, change its name in the second line, for example `blue-team-pack@rocamarc-security`. Install only the ones you need.
+
+To install a single skill, download this repository and copy its folder from `skills/` or `packs/<pack>/skills/` to `~/.claude/skills/`.
 
 Then ask in your own words, for example:
 

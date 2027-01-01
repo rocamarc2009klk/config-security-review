@@ -1,0 +1,15 @@
+{
+  "name": "cloud-devops-pack",
+  "version": "0.1.0",
+  "description": "Secure cloud accounts, containers, pipelines and releases.",
+  "author": {
+    "name": "rocamarc2009klk"
+  },
+  "homepage": "https://github.com/rocamarc2009klk/config-security-review",
+  "repository": "https://github.com/rocamarc2009klk/config-security-review",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "cybersecurity"
+  ]
+}

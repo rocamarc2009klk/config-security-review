@@ -1,6 +1,6 @@
 {
   "name": "cybersecurity-pack",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Eleven defensive cybersecurity skills for reviewing projects, analysing logs and emails, handling incidents and studying.",
   "author": { "name": "rocamarc2009klk" },
   "homepage": "https://github.com/rocamarc2009klk/config-security-review",

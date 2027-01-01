@@ -18,12 +18,20 @@ def load(skill, script):
 logs = load("log-triage", "log_summary")
 mail = load("phishing-analysis", "inspect_eml")
 http = load("http-headers-review", "check_headers")
+iocs = load("../packs/blue-team-pack/skills/ioc-extractor", "extract_iocs")
+PACKS = sorted((ROOT / "packs").iterdir())
 
 
 class StructureTests(unittest.TestCase):
     def test_every_skill_is_valid(self):
-        folders = [f for f in SKILLS.iterdir() if f.is_dir()]
-        self.assertEqual(len(folders), 11)
+        self.assertEqual(len(list(SKILLS.iterdir())), 11)
+        self.assertEqual(len(PACKS), 5)
+        folders = list(SKILLS.iterdir())
+        for pack in PACKS:
+            found = list((pack / "skills").iterdir())
+            self.assertTrue(10 <= len(found) <= 12)
+            folders += found
+        self.assertEqual(len({f.name for f in folders}), len(folders))
         for folder in folders:
             with self.subTest(folder.name):
                 text = (folder / "SKILL.md").read_text()
@@ -45,6 +53,10 @@ class StructureTests(unittest.TestCase):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
         self.assertEqual(plugin["name"], market["plugins"][0]["name"])
+        self.assertEqual({p["name"] for p in market["plugins"][1:]}, {p.name for p in PACKS})
+        for entry in market["plugins"]:
+            manifest = json.loads((ROOT / entry["source"] / ".claude-plugin/plugin.json").read_text())
+            self.assertEqual(manifest["name"], entry["name"])
         self.assertIn(f"## {plugin['version']}", (ROOT / "CHANGELOG.md").read_text())
 
 
@@ -87,6 +99,25 @@ class MailTests(unittest.TestCase):
         raw = (b"From: a@shop.example\r\nReply-To: b@mail.shop.example\r\nContent-Type: text/html\r\n\r\n"
                b"<a href='https://www.shop.example/a'>shop.example</a>")
         self.assertEqual(mail.inspect(raw)["signs"], [])
+
+
+class IndicatorTests(unittest.TestCase):
+    def test_extracts_and_defangs(self):
+        text = ("Seen at hxxps://evil[.]example/a.php?x=1, from 8[.]8[.]8[.]8 and 10.0.0.5. "
+                "See cve-2024-12345, payload.exe and bad-site.test. Hash " + "a" * 64)
+        result = iocs.extract(text)
+        self.assertEqual(result["urls"], ["hxxps://evil[.]example/a[.]php?x=1"])
+        self.assertEqual(result["domains"], ["evil[.]example", "bad-site[.]test"])
+        self.assertEqual(result["public_ips"], ["8[.]8[.]8[.]8"])
+        self.assertEqual(result["non_public_ips"], ["10[.]0[.]0[.]5"])
+        self.assertEqual(result["cves"], ["CVE-2024-12345"])
+        self.assertEqual(result["sha256"], ["a" * 64])
+        self.assertEqual(result["md5"], [])
+
+    def test_ordinary_text(self):
+        result = iocs.extract("Version 1.2.3.4.5 and 999.1.1.1 in notes.txt. Write to ana@mail.example.")
+        for key in ("urls", "domains", "public_ips", "non_public_ips"):
+            self.assertEqual(result[key], [])
 
 
 class HeaderTests(unittest.TestCase):

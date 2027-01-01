@@ -1,0 +1,15 @@
+{
+  "name": "blue-team-pack",
+  "version": "0.1.0",
+  "description": "Detect, investigate and report security incidents.",
+  "author": {
+    "name": "rocamarc2009klk"
+  },
+  "homepage": "https://github.com/rocamarc2009klk/config-security-review",
+  "repository": "https://github.com/rocamarc2009klk/config-security-review",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "cybersecurity"
+  ]
+}

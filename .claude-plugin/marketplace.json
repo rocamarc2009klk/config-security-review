@@ -1,12 +1,41 @@
 {
   "name": "rocamarc-security",
-  "owner": { "name": "rocamarc2009klk" },
-  "metadata": { "description": "Defensive cybersecurity skills for Claude." },
+  "owner": {
+    "name": "rocamarc2009klk"
+  },
+  "metadata": {
+    "description": "Defensive cybersecurity skills for Claude."
+  },
   "plugins": [
     {
       "name": "cybersecurity-pack",
       "source": "./",
       "description": "Eleven defensive cybersecurity skills for reviewing projects, analysing logs and emails, handling incidents and studying."
+    },
+    {
+      "name": "blue-team-pack",
+      "source": "./packs/blue-team-pack",
+      "description": "Detect, investigate and report security incidents."
+    },
+    {
+      "name": "secure-development-pack",
+      "source": "./packs/secure-development-pack",
+      "description": "Design, review and test application security."
+    },
+    {
+      "name": "cloud-devops-pack",
+      "source": "./packs/cloud-devops-pack",
+      "description": "Secure cloud accounts, containers, pipelines and releases."
+    },
+    {
+      "name": "personal-privacy-pack",
+      "source": "./packs/personal-privacy-pack",
+      "description": "Protect accounts, devices, purchases and personal data."
+    },
+    {
+      "name": "study-career-pack",
+      "source": "./packs/study-career-pack",
+      "description": "Learn cybersecurity and prepare for a first job."
     }
   ]
 }
