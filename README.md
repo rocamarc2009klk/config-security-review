@@ -2,9 +2,31 @@
 
 Eleven defensive cybersecurity skills for students, developers and small teams without a security specialist.
 
+[![Tests](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml/badge.svg)](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml)
+
 [Leer en español](README.es.md)
 
 > Early-stage project made with the help of Claude. It does not replace a professional audit.
+
+## Example
+
+Checking the insecure example included in this project gives:
+
+```text
+[HIGH] Dockerfile:3 A secret appears to be written into the image.
+  Fix: Pass it at run time, or use a build secret mount.
+[HIGH] docker-compose.yml:5 Container has almost full control of the host.
+  Fix: Remove privileged and add only the capabilities it needs.
+[MEDIUM] Dockerfile:2 The final image appears to run as root.
+  Fix: Create an unprivileged user and add a USER line.
+[MEDIUM] docker-compose.yml:9 Database port is published on every network interface.
+  Fix: Remove the port, or bind it to 127.0.0.1.
+[LOW] Dockerfile:2 Base image has no fixed version.
+  Fix: Use a specific version tag or a digest.
+5 finding(s). No findings does not mean the project is secure.
+```
+
+Did something fail or give a false positive? [Tell us in an issue](https://github.com/rocamarc2009klk/config-security-review/issues/new/choose).
 
 ## Skills
 

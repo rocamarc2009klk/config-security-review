@@ -2,9 +2,31 @@
 
 Once skills de defensa para estudiantes, desarrolladores y equipos pequeños sin especialista en seguridad.
 
+[![Tests](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml/badge.svg)](https://github.com/rocamarc2009klk/config-security-review/actions/workflows/test.yml)
+
 [Read in English](README.md)
 
 > Proyecto en fase inicial, hecho con ayuda de Claude. No sustituye a una auditoría profesional.
+
+## Ejemplo
+
+Al revisar el ejemplo inseguro que incluye el proyecto, sale esto:
+
+```text
+[HIGH] Dockerfile:3 A secret appears to be written into the image.
+  Fix: Pass it at run time, or use a build secret mount.
+[HIGH] docker-compose.yml:5 Container has almost full control of the host.
+  Fix: Remove privileged and add only the capabilities it needs.
+[MEDIUM] Dockerfile:2 The final image appears to run as root.
+  Fix: Create an unprivileged user and add a USER line.
+[MEDIUM] docker-compose.yml:9 Database port is published on every network interface.
+  Fix: Remove the port, or bind it to 127.0.0.1.
+[LOW] Dockerfile:2 Base image has no fixed version.
+  Fix: Use a specific version tag or a digest.
+5 finding(s). No findings does not mean the project is secure.
+```
+
+¿Algo falla o da un falso aviso? [Cuéntalo en una issue](https://github.com/rocamarc2009klk/config-security-review/issues/new/choose).
 
 ## Skills
 
